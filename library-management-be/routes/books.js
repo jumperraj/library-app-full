@@ -5,5 +5,5 @@ const { getBooks, addBook, updateBook, deleteBook } = require('../controllers/bo
 router.get('/', getBooks);
 router.put('/', updateBook);
 router.post('/', addBook);
-router.delete('/', deleteBook);
+router.delete('/:id', deleteBook);
 module.exports = router;

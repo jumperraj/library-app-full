@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { BookService } from '../../../services/book.service';
 import { AuthService } from '../../../services/auth.service';
 import { Book } from '../../../models/book.model';
@@ -9,11 +9,21 @@ import { Toast } from 'bootstrap';
   templateUrl: './borrow-books.component.html',
   styleUrl: './borrow-books.component.css'
 })
-export class BorrowBooksComponent {
+export class BorrowBooksComponent implements OnInit {
   @ViewChild('borrowToast', { static: true }) borrowToastRef!: ElementRef;
-  borrowedBooks : Book[] = [] ;
-    constructor(public bookService : BookService,public authService: AuthService) {}
-  books = this.bookService.getBooks();
+  borrowedBooks: Book[] = [];
+  books: Book[];
+  constructor(public bookService: BookService, public authService: AuthService) {
+
+    }
+  ngOnInit(): void {
+    // throw new Error('Method not implemented.');
+        this.bookService.getAysncBooks();
+    this.bookService.bookS$.subscribe((books) => {
+      this.books = books;
+    });
+  }
+  // books = this.bookService.getBooks();
   
   borrow(book: any) {
     // const index = this.borrowedBooks.findIndex(book => book.id === book.id);

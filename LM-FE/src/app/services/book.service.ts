@@ -1,7 +1,8 @@
 import { Injectable } from "@angular/core";
 import { Book } from "../models/book.model";
 import { HttpClient } from "@angular/common/http";
-import { Observable } from "rxjs";
+import { BehaviorSubject, Observable } from "rxjs";
+import { io } from "socket.io-client";
 
 @Injectable({ providedIn: 'root' })
 export class BookService {
@@ -37,10 +38,19 @@ export class BookService {
 ];
 
   private baseUrl = 'http://localhost:3000'; // Your backend URL
-
-  constructor(private http: HttpClient) { }
+  private socket = io(this.baseUrl);
+  private bookSubject = new BehaviorSubject<any[]>([]); 
+  bookS$ = this.bookSubject.asObservable(); 
+  constructor(private http: HttpClient) { 
+    this.socket.on('updatedBooks', (books) => { 
+      this.bookSubject.next(books);
+    })
+  }
   addAsyncBooks(book : Book) { 
     return this.http.post<Book>(`${this.baseUrl}/books`,book);
+  }
+  deleteAsyncBook(book: Book) { 
+    return this.http.delete<Book>(`${this.baseUrl}/books/${book.id}`);
   }
   addBook(book: Book) {
     this.books.push(book);
@@ -52,8 +62,10 @@ export class BookService {
       this.books[index] = updated;
     }
   }
-  getAysncBooks(): Observable<Book[]> {
-    return this.http.get<Book[]>(`${this.baseUrl}/books`);
+  getAysncBooks() {
+  this.http.get<Book[]>(`${this.baseUrl}/books`).subscribe((books) => { 
+      this.bookSubject.next(books);
+    });
 
     // return this.books;
   }

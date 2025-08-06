@@ -11,9 +11,13 @@ export class ManageBooksComponent implements OnInit{
    books: Book[];
   constructor(public bookService : BookService) {}
   ngOnInit(): void {
-     this.bookService.getAysncBooks().subscribe(data => {
-    this.books = data;
-  });
+  //    this.bookService.getAysncBooks().subscribe(data => {
+  //   this.books = data;
+    // });
+    this.bookService.getAysncBooks();
+    this.bookService.bookS$.subscribe((books) => {
+      this.books = books;
+    });
   }
   
   newBook : Book ={};
@@ -40,6 +44,14 @@ export class ManageBooksComponent implements OnInit{
   }
 
   deleteBook(book: any) {
-    alert(`Deleting book: ${book.title}`);
+    this.bookService.deleteAsyncBook(book).subscribe({
+      next: (res) => { 
+        console.log('book deleted Sucessfully');
+      },
+      error: (err) => { 
+        console.log('fatal error in deleting the book'+err);
+      }
+    })
+    // alert(`Deleting book: ${book.title}`);
   }
 }
