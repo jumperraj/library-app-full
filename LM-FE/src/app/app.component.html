@@ -1,0 +1,17 @@
+<!-- <span>we are in appcomponent!!!!</span> -->
+<div>
+
+  <!-- <router-outlet></router-outlet>
+</div> -->
+
+      <!-- <nav *ngIf="authService.currentUser">
+        <a routerLink="/user/books" *ngIf="authService.currentUser.role === 'user'">Browse Books</a>
+        <a routerLink="/user/borrowed" *ngIf="authService.currentUser.role === 'user'">Borrowed</a>
+        <a routerLink="/admin/books" *ngIf="authService.currentUser.role === 'admin'">Manage Books</a>
+        <a routerLink="/admin/users" *ngIf="authService.currentUser.role === 'admin'">Users</a>
+        <a routerLink="/admin/transactions" *ngIf="authService.currentUser.role === 'admin'">Transactions</a>
+        <a routerLink="/{{authService.currentUser.role}}/profile">Profile</a>
+        <button (click)="logout()">Logout</button>
+      </nav> -->
+      <router-outlet></router-outlet>
+    </div>

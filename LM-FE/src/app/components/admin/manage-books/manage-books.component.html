@@ -1,0 +1,68 @@
+<div class="container py-5">
+  <div class="card shadow rounded-4 border-0">
+    <div class="card-body p-4">
+      <h2 class="text-center text-primary mb-4">Manage Books</h2>
+      
+      <div class="d-flex justify-content-end mb-3">
+        <button class="btn btn-success" (click)="addBook()">+ Add Book</button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Category</th>
+              <th>Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let book of books">
+              <td>{{ book.title }}</td>
+              <td>{{ book.author }}</td>
+              <td>{{ book.category }}</td>
+              <td>
+                {{book.quantity}}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="addBookModal" tabindex="-1" aria-labelledby="addBookModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content rounded-4">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addBookModalLabel">Add New Book</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form (ngSubmit)="submitBook()" #bookForm="ngForm">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input id="title" name="title" class="form-control" [(ngModel)]="newBook.title" required />
+          </div>
+          <div class="mb-3">
+            <label for="author" class="form-label">Author</label>
+            <input id="author" name="author" class="form-control" [(ngModel)]="newBook.author" required />
+          </div>
+          <div class="mb-3">
+            <label for="category" class="form-label">Category</label>
+            <input id="category" name="category" class="form-control" [(ngModel)]="newBook.category" required />
+          </div>
+          <div class="mb-3">
+            <label for="quantity" class="form-label">Quantity</label>
+            <input type="number" id="quantity" name="quantity" class="form-control" [(ngModel)]="newBook.quantity" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" [disabled]="!bookForm.form.valid" class="btn btn-success">Add Book</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

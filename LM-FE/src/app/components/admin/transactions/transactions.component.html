@@ -1,0 +1,50 @@
+<div class="container py-5">
+     <div class="card shadow rounded-4 border-0">
+    <div class="card-body p-4">
+  <h2 class="text-center text-primary mb-4">Transaction Records</h2>
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover">
+      <thead class="table-light">
+        <tr>
+          <th>Transaction ID</th>
+          <th>User</th>
+          <th>Books</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tx of transactions">
+          <td>{{ tx.id }}</td>
+          <td>{{ tx.userId }}</td>
+          <td> <button class="btn btn-sm btn-info me-2" (click)="viewBooks(tx.books)">View Books</button></td>
+          <td>{{ tx.date }}</td>
+          <td>
+            <span class="badge bg-warning text-dark" >Pending</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  </div>
+  </div>
+</div>
+<div class="modal fade" id="borrowedBooksModal" tabindex="-1" aria-labelledby="borrowedBooksModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content rounded-4">
+      <div class="modal-header">
+        <h5 class="modal-title" id="borrowedBooksModalLabel">Borrowed Books</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="list-group">
+          <li class="list-group-item" *ngIf="selectedUserBooks?.length === 0">No books borrowed.</li>
+          <li class="list-group-item" *ngFor="let book of selectedUserBooks">{{ book.title+' Borrowed Date : '+book.date+' Return Date: '+book.returnDate  }}</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
